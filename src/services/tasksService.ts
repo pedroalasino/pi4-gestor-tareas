@@ -17,7 +17,7 @@ import {
   type DocumentData,
   type QueryDocumentSnapshot,
 } from 'firebase/firestore'
-import { db } from './firebase'
+import { db } from './firestore'
 import type { Task, TaskInput, TaskUpdate } from '../types/task'
 
 // Created on demand (not at import time) so importing this module has no side effects.
