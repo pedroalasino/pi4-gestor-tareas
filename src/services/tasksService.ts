@@ -20,7 +20,8 @@ import {
 import { db } from './firebase'
 import type { Task, TaskInput, TaskUpdate } from '../types/task'
 
-const tasksCol = collection(db, 'tasks')
+// Created on demand (not at import time) so importing this module has no side effects.
+const tasksCol = () => collection(db, 'tasks')
 
 const millis = (v: unknown): number | null => (v instanceof Timestamp ? v.toMillis() : null)
 
@@ -50,12 +51,12 @@ export function subscribeToTasks(
   onData: (tasks: Task[]) => void,
   onError: (error: Error) => void,
 ): () => void {
-  const q = query(tasksCol, where('userId', '==', userId))
+  const q = query(tasksCol(), where('userId', '==', userId))
   return onSnapshot(q, (snap) => onData(snap.docs.map(fromDoc)), onError)
 }
 
 export async function createTask(userId: string, input: TaskInput, order: number): Promise<void> {
-  await addDoc(tasksCol, {
+  await addDoc(tasksCol(), {
     userId,
     title: input.title.trim(),
     description: input.description.trim(),
