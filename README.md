@@ -4,7 +4,7 @@ SPA para que los empleados de una pequeña empresa gestionen sus tareas diarias 
 Cada persona se registra, crea, edita, completa, ordena y elimina sus tareas, que se guardan en la nube y se
 sincronizan en tiempo real. Con un botón recibe por email un resumen del estado de todas sus tareas.
 
-**Producción:** `https://<tu-proyecto>.vercel.app` ← *(se completa después del deploy, ver [Deploy](#9-deploy-en-vercel))*
+**Producción:** https://pi4-gestor-tareas.vercel.app
 
 **Proyecto Integrador M4 · Henry**
 
@@ -229,7 +229,7 @@ npm test
 1. Subí el repo a GitHub y en [vercel.com](https://vercel.com) importalo (framework: Vite, se detecta solo).
 2. En **Settings → Environment Variables** cargá **todas** las variables de la tabla de arriba.
 3. Deploy. `vercel.json` redirige las rutas de la SPA a `index.html` sin tocar `/api`.
-4. Agregá la URL a los dominios autorizados de Firebase (paso 2.6) y completá la URL arriba en este README.
+4. Agregá la URL a los dominios autorizados de Firebase (paso 2.6).
 5. Probá el flujo completo en producción: registro → login → crear → editar → completar → enviar email → logout.
 
 ## Uso de IA en el proceso
